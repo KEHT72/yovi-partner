@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="YOVI Partner — как работают начисления: Binary, Rank, Matching, Partner и YOVI бонусы. Интерактивный калькулятор дохода.">
+<meta name="theme-color" content="#080808">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="YOVI Partner — Как работают начисления">
+<meta property="og:description" content="Интерактивный калькулятор Binary Bonus, структура рангов и все партнёрские бонусы YOVI на одной странице.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOVI Partner — Как работают начисления">
+<meta name="twitter:description" content="Интерактивный калькулятор Binary Bonus, структура рангов и все партнёрские бонусы YOVI.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080808'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ff6b35' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ff8c42'/%3E%3C/svg%3E">
+<title>YOVI Partner — Как работают начисления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+:root {
+  --bg: #080808;
+  --card: #121212;
+  --card2: #1a1a1a;
+  --orange: #ff6b35;
+  --orange2: #ff8c42;
+  --glow: rgba(255,107,53,.25);
+  --text: #fff;
+  --muted: #9ca3af;
+  --border: rgba(255,255,255,.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+section, .final-cta { scroll-margin-top: 80px; }
+
+/* NAV */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(8,8,8,.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  padding: 16px 0;
+}
+.nav-inner { display: flex; justify-content: space-between; align-items: center; }
+.nav-logo { font-size: 20px; font-weight: 300; letter-spacing: 4px; }
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: .2s; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.active { color: var(--orange); }
+.nav-links a.cta-btn:hover { color: #000; }
+@media (max-width: 900px) { .nav-links > a:not(.cta-btn) { display: none; } }
+
+/* CTA BUTTON */
+.cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  color: #000;
+  font-weight: 700;
+  padding: 16px 32px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 10px 30px rgba(255,107,53,.3);
+  animation: pulse 2s infinite;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(255,107,53,.5); }
+.cta-btn.small { padding: 12px 24px; font-size: 14px; }
+.cta-btn.outline {
+  background: transparent;
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  box-shadow: none;
+  animation: none;
+}
+.cta-btn.outline:hover { background: var(--orange); color: #000; box-shadow: 0 12px 30px rgba(255,107,53,.3); }
+.cta-btn.yellow {
+  background: linear-gradient(135deg, #ffd500, #ffb800);
+  color: #1a1a00;
+  box-shadow: 0 10px 30px rgba(255,213,0,.3);
+  animation: pulseYellow 2s infinite;
+}
+.cta-btn.yellow:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(255,213,0,.55); }
+@keyframes pulseYellow {
+  0%, 100% { box-shadow: 0 10px 30px rgba(255,213,0,.3); }
+  50% { box-shadow: 0 10px 40px rgba(255,213,0,.55); }
+}
+.present-wrap { text-align: center; margin-top: 40px; }
+
+/* ANTARCTIC WALLET BLOCK */
+.wallet-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 56px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+.wallet-row .present-wrap { margin-top: 0; }
+.wallet { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.wallet-img {
+  position: relative;
+  width: 190px; height: 190px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #071426;
+  box-shadow: 0 0 0 3px rgba(125,211,252,.55), 0 0 45px rgba(56,189,248,.35);
+  animation: walletGlow 3s ease-in-out infinite;
+}
+@keyframes walletGlow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(125,211,252,.55), 0 0 35px rgba(56,189,248,.3); }
+  50% { box-shadow: 0 0 0 3px rgba(186,230,253,.9), 0 0 60px rgba(56,189,248,.55); }
+}
+.wallet-img svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wallet-img img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .4s;
+}
+.wallet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #fff;
+  font-weight: 700;
+  padding: 14px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 15px;
+  border: 2px solid rgba(255,255,255,.18);
+  box-shadow: 0 10px 30px rgba(2,132,199,.35);
+  transition: .3s;
+  white-space: nowrap;
+}
+.wallet-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(14,165,233,.6); color: #fff; }
+.wallet-cap { font-size: 11px; color: var(--muted); letter-spacing: 3px; }
+@media (max-width: 900px) {
+  .wallet-row { gap: 28px; }
+  .wallet-img { width: 160px; height: 160px; }
+}
+
+/* SOCIAL BUTTONS */
+.social-row { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; align-items: center; }
+.social-label { font-size: 12px; color: var(--muted); letter-spacing: 3px; width: 100%; margin-bottom: 2px; }
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #141414;
+  border: 1px solid var(--border);
+  padding: 8px 20px 8px 8px;
+  border-radius: 50px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .25s;
+}
+.social-btn:hover { transform: translateY(-2px); border-color: var(--orange); box-shadow: 0 10px 25px rgba(0,0,0,.4); }
+.social-btn .soc-ic {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+}
+.social-btn.tg .soc-ic { background: linear-gradient(135deg, #2AABEE, #229ED9); }
+.social-btn.vk .soc-ic { background: linear-gradient(135deg, #0077FF, #005fd0); }
+.social-btn.yt .soc-ic { background: linear-gradient(135deg, #FF0000, #c80000); }
+.social-btn svg { width: 18px; height: 18px; fill: #fff; display: block; }
+
+/* NAV SOCIAL (compact) */
+.nav-social { display: flex; gap: 8px; align-items: center; }
+.nav-soc {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 10px;
+  text-decoration: none;
+  transition: .2s;
+  border: none;
+}
+.nav-soc:hover { transform: translateY(-2px); filter: brightness(1.15); }
+.nav-soc.tg { background: linear-gradient(135deg, #2AABEE, #229ED9); }
+.nav-soc.vk { background: linear-gradient(135deg, #0077FF, #005fd0); }
+.nav-soc.yt { background: linear-gradient(135deg, #FF0000, #c80000); }
+.nav-soc svg { width: 17px; height: 17px; fill: #fff; display: block; }
+@media (max-width: 1100px) { .nav-social { display: none; } }
+
+/* PRESENTATION MODAL */
+.present-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.82);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: .3s;
+}
+.present-overlay.open { opacity: 1; pointer-events: auto; }
+.present-modal {
+  background: #121212;
+  border: 1px solid var(--orange);
+  border-radius: 24px;
+  max-width: 640px; width: 100%;
+  padding: 36px 32px 32px;
+  position: relative;
+  box-shadow: 0 0 80px var(--glow);
+  transform: translateY(20px) scale(.98);
+  transition: .3s;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+}
+.present-overlay.open .present-modal { transform: none; }
+.present-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #1f1f1f;
+  border: 1px solid var(--border);
+  color: #fff; font-size: 18px; line-height: 1;
+  cursor: pointer;
+  transition: .2s;
+}
+.present-close:hover { border-color: var(--orange); color: var(--orange); }
+.present-modal h3 { font-size: 24px; margin: 12px 0 6px; }
+.present-modal h3 span { color: var(--orange); }
+.present-sub { color: var(--muted); font-size: 14px; }
+.present-video {
+  aspect-ratio: 16/9;
+  background: #0a0a0a;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 20px;
+  overflow: hidden;
+}
+.present-video iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; aspect-ratio: 16/9; }
+.present-video .play {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd500, #ffb800);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: #1a1a00;
+  box-shadow: 0 0 40px rgba(255,213,0,.4);
+}
+.present-modal .social-row { justify-content: center; margin-top: 20px; }
+.present-modal .social-label { text-align: center; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(255,107,53,.3); }
+  50% { box-shadow: 0 10px 40px rgba(255,107,53,.5); }
+}
+
+/* FLOATING CTA */
+.floating-cta {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99;
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  color: #000;
+  font-weight: 700;
+  padding: 16px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 15px;
+  box-shadow: 0 10px 40px rgba(255,107,53,.5);
+  animation: pulse 2s infinite;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .3s, opacity .3s;
+}
+.floating-cta:hover { transform: translateY(-3px); }
+.floating-cta.hidden { opacity: 0; pointer-events: none; transform: translateY(20px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 120px 0 60px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.logo { font-size: 72px; font-weight: 300; letter-spacing: 8px; margin-bottom: 8px; }
+.logo span { color: var(--orange); }
+.partner { font-size: 18px; letter-spacing: 12px; color: var(--muted); margin-bottom: 32px; }
+h1 { font-size: 42px; font-weight: 600; line-height: 1.2; margin-bottom: 20px; }
+.hero p { font-size: 18px; color: var(--muted); max-width: 480px; margin-bottom: 32px; }
+.tree-svg { width: 100%; max-width: 420px; filter: drop-shadow(0 0 40px var(--glow)); }
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* SECTIONS */
+section { padding: 80px 0; }
+.section-num {
+  display: inline-block;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+h2 { font-size: 36px; font-weight: 600; margin-bottom: 12px; }
+h2 span { color: var(--orange); }
+.lead { color: var(--muted); font-size: 18px; margin-bottom: 48px; max-width: 700px; }
+
+/* CARDS */
+.cards-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  transition: .3s;
+}
+.card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+.card.highlight { border-color: var(--orange); box-shadow: 0 0 30px var(--glow); }
+.icon { font-size: 28px; margin-bottom: 16px; }
+.card h3 { font-size: 22px; margin-bottom: 12px; }
+.card p { color: var(--muted); font-size: 15px; }
+.tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #1f1f1f;
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+.tag.orange { color: var(--orange); border-color: var(--orange); }
+
+/* CALCULATOR */
+.calculator {
+  background: linear-gradient(145deg, #1a120e, #121212);
+  border: 1px solid var(--orange);
+  border-radius: 24px;
+  padding: 40px;
+  margin: 40px 0;
+  box-shadow: 0 0 60px var(--glow);
+}
+.calc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+.calc-header h3 { font-size: 24px; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.calc-input label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.slider-wrap { position: relative; margin-bottom: 24px; }
+input[type=range] {
+  width: 100%;
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--orange);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--glow);
+  border: 3px solid #2a160f;
+}
+input[type=range]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--orange);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--glow);
+  border: 3px solid #2a160f;
+}
+input[type=range]:focus-visible { outline: 2px solid var(--orange); outline-offset: 8px; }
+.slider-val { font-size: 36px; font-weight: 700; color: var(--orange); margin-bottom: 24px; }
+.license-options { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.lic-opt {
+  background: #1f1f1f;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 13px;
+  color: var(--text);
+  font-family: inherit;
+}
+.lic-opt:hover { border-color: var(--orange); }
+.lic-opt:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.lic-opt.active { background: var(--orange); color: #000; border-color: var(--orange); font-weight: 600; }
+.lic-opt strong { display: block; font-size: 16px; }
+.calc-result {
+  background: #0a0a0a;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.result-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.result-val { font-size: 48px; font-weight: 700; color: var(--orange); margin-bottom: 16px; line-height: 1.15; }
+.result-info { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.result-info span { color: var(--text); }
+@media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } .license-options { grid-template-columns: repeat(2,1fr); } }
+
+/* TWO RANKS */
+.ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.rank-card { padding: 36px; border-radius: 20px; }
+.rank-forever { background: linear-gradient(145deg, #1a120e, #121212); border: 1px solid var(--orange); }
+.rank-month { background: var(--card); border: 1px solid var(--border); }
+.months { display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
+.month-box {
+  flex: 1;
+  min-width: 100px;
+  background: #1f1f1f;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+.month-box strong { display: block; color: var(--orange); font-size: 18px; }
+
+/* TABLES */
+.table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: #161616; color: var(--muted); font-weight: 500; font-size: 13px; }
+tr:hover td { background: rgba(255,107,53,.05); }
+.orange-row { color: var(--orange); font-weight: 600; }
+
+/* BINARY EXAMPLE */
+.example-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: center;
+  margin: 40px 0;
+}
+.box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
+.box.big { border-color: var(--orange); }
+.box .val { font-size: 36px; font-weight: 600; }
+.box .val.orange { color: var(--orange); }
+.calc-table { background: var(--card); border-radius: 16px; padding: 8px; border: 1px solid var(--border); }
+
+/* RANK BONUS GRID */
+.rank-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 12px; margin: 32px 0; }
+.rank-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 12px;
+  text-align: center;
+}
+.rank-item.elite { border-color: var(--orange); background: linear-gradient(180deg, #1a120e, #121212); }
+.rank-item .name { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.rank-item .sum { font-size: 22px; font-weight: 600; }
+
+.timeline { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tl-item { background: var(--card); border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
+.tl-item.ok { border-color: var(--orange); }
+.tl-item.warn { opacity: .7; }
+.tl-item strong, .tl-item small { display: block; margin-top: 8px; }
+
+/* MATCHING */
+.match-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.match-col { background: var(--card); border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
+.match-col.hl { border-color: var(--orange); }
+.level-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.level-row.active { color: var(--orange); font-weight: 500; }
+
+/* PARTNER LEVELS */
+.levels { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
+.lvl {
+  display: grid;
+  grid-template-columns: 40px 1fr 100px;
+  align-items: center;
+  background: var(--card);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.lvl.on { border-color: var(--orange); background: #1a120e; }
+.lvl .pct { color: var(--orange); font-weight: 600; }
+
+/* SUMMARY */
+.summary { background: var(--card); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+.note { margin-top: 20px; color: var(--muted); font-size: 14px; }
+
+/* EXAMPLE PARTNER */
+.partner-ex { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+.partner-card { background: var(--card); border: 1px solid var(--orange); border-radius: 20px; padding: 32px; }
+.bonus-list { display: flex; flex-direction: column; gap: 12px; }
+.bonus-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  padding: 18px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.bonus-row small { display: block; }
+.badge { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: #1f1f1f; color: var(--muted); white-space: nowrap; }
+.badge.save { color: var(--orange); border: 1px solid var(--orange); }
+
+/* DEPTH */
+.depth-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
+.depth-bars { background: var(--card); border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
+.bar-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; font-size: 13px; color: var(--muted); }
+.bar { height: 8px; background: var(--orange); border-radius: 4px; opacity: .85; }
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step {
+  display: flex;
+  gap: 16px;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  align-items: center;
+}
+.step-num {
+  width: 36px; height: 36px;
+  background: var(--orange);
+  color: #000;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; flex-shrink: 0;
+}
+
+/* WHAT DEPTH GIVES */
+.gives { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.give-card { background: var(--card); border-radius: 16px; padding: 28px 20px; border: 1px solid var(--border); }
+.give-card.hl { border-color: var(--orange); }
+.give-card h3 { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+.give-card .big { font-size: 32px; font-weight: 600; color: var(--orange); margin-bottom: 12px; }
+.give-card p { font-size: 14px; color: var(--muted); }
+
+/* THREE RULES */
+.rules { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px; }
+.rule { background: var(--card); border-radius: 16px; padding: 32px 24px; text-align: center; border: 1px solid var(--border); }
+.rule.hl { border-color: var(--orange); }
+.rule small { color: var(--muted); display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+.cta-text { text-align: center; margin-top: 60px; font-size: 20px; color: var(--muted); }
+.cta-text strong { color: var(--text); }
+
+/* FINAL CTA */
+.final-cta {
+  text-align: center;
+  padding: 80px 24px;
+  background: linear-gradient(180deg, transparent, #1a120e);
+  margin-top: 40px;
+}
+.final-cta h2 { font-size: 42px; margin-bottom: 16px; }
+.final-cta p { color: var(--muted); font-size: 18px; margin-bottom: 32px; }
+
+footer { text-align: center; padding: 60px 0 40px; color: var(--muted); font-size: 14px; letter-spacing: 8px; }
+
+/* ANIM */
+.fade { opacity: 0; transform: translateY(30px); transition: .7s ease; }
+.fade.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero-grid, .cards-3, .ranks, .match-grid, .partner-ex, .depth-wrap, .gives, .rules, .timeline, .example-flow {
+    grid-template-columns: 1fr;
+  }
+  .binary-layout, .partner-layout { grid-template-columns: 1fr !important; }
+  .hero-grid > div:last-child { display: flex; justify-content: center; }
+  .tree-svg { max-width: 320px; }
+  .logo { font-size: 48px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 26px; }
+  .rank-grid { grid-template-columns: repeat(3,1fr); }
+  .calculator { padding: 24px; }
+  .result-val { font-size: 38px; }
+  .floating-cta { bottom: 16px; right: 16px; padding: 14px 20px; font-size: 13px; }
+  .calc-table, .summary { overflow-x: auto; }
+}
+@media (max-width: 480px) {
+  .floating-cta { left: 16px; right: 16px; justify-content: center; }
+  .rank-grid { grid-template-columns: repeat(2,1fr); }
+  .partner { letter-spacing: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .fade { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">Y<span>O</span>VI</div>
+    <div class="nav-links">
+      <a href="#factors">Факторы</a>
+      <a href="#ranks">Ранги</a>
+      <a href="#binary">Binary</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#bonuses">Бонусы</a>
+      <!-- СОЦСЕТИ -->
+      <div class="nav-social">
+        <a href="https://t.me/TON456" target="_blank" rel="noopener noreferrer" class="nav-soc tg" aria-label="Telegram" title="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+        </a>
+        <a href="https://vk.com/id723368116" target="_blank" rel="noopener noreferrer" class="nav-soc vk" aria-label="ВКонтакте" title="ВКонтакте">VK</a>
+        <a href="https://youtube.com/@nika72ru?si=xsMaDku7znGwBSa0" target="_blank" rel="noopener noreferrer" class="nav-soc yt" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23 12s0-3.85-.49-5.7c-.27-1-1.06-1.8-2.06-2.07C18.6 3.75 12 3.75 12 3.75s-6.6 0-8.45.48c-1 .27-1.79 1.07-2.06 2.07C1 8.15 1 12 1 12s0 3.85.49 5.7c.27 1 1.06 1.8 2.06 2.07 1.85.48 8.45.48 8.45.48s6.6 0 8.45-.48c1-.27 1.79-1.07 2.06-2.07.49-1.85.49-5.7.49-5.7zM9.75 15.5v-7L15.5 12l-5.75 3.5z"/></svg>
+        </a>
+      </div>
+      <a href="https://yovi.biz/ru/affiliate/RVHVWPLE" target="_blank" rel="noopener noreferrer" class="cta-btn small">Стать партнёром</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="logo">Y<span>O</span>VI</div>
+      <div class="partner">PARTNER</div>
+      <h1>Как работают<br>начисления</h1>
+      <p>Что зависит от лицензии, что сохраняется навсегда, а что считается заново каждый месяц.</p>
+      <div class="hero-ctas">
+        <a href="https://yovi.biz/ru/affiliate/RVHVWPLE" target="_blank" rel="noopener noreferrer" class="cta-btn">🚀 Стать партнёром</a>
+        <a href="#calculator" class="cta-btn outline">Рассчитать доход</a>
+      </div>
+      <!-- СОЦСЕТИ -->
+      <div class="social-row">
+        <div class="social-label">МЫ В СОЦСЕТЯХ</div>
+        <a href="https://t.me/TON456" target="_blank" rel="noopener noreferrer" class="social-btn tg">
+          <span class="soc-ic"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></span>
+          Telegram
+        </a>
+        <a href="https://vk.com/id723368116" target="_blank" rel="noopener noreferrer" class="social-btn vk">
+          <span class="soc-ic">VK</span>
+          ВКонтакте
+        </a>
+        <a href="https://youtube.com/@nika72ru?si=xsMaDku7znGwBSa0" target="_blank" rel="noopener noreferrer" class="social-btn yt">
+          <span class="soc-ic"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.85-.49-5.7c-.27-1-1.06-1.8-2.06-2.07C18.6 3.75 12 3.75 12 3.75s-6.6 0-8.45.48c-1 .27-1.79 1.07-2.06 2.07C1 8.15 1 12 1 12s0 3.85.49 5.7c.27 1 1.06 1.8 2.06 2.07 1.85.48 8.45.48 8.45.48s6.6 0 8.45-.48c1-.27 1.79-1.07 2.06-2.07.49-1.85.49-5.7.49-5.7zM9.75 15.5v-7L15.5 12l-5.75 3.5z"/></svg></span>
+          YouTube
+        </a>
+      </div>
+    </div>
+    <div>
+      <svg class="tree-svg" viewBox="0 0 400 280" fill="none" role="img" aria-label="Схема бинарной структуры">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b35"/>
+            <stop offset="100%" stop-color="#ff8c42"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <line x1="200" y1="30" x2="120" y2="90" stroke="#444" stroke-width="1.5"/>
+        <line x1="200" y1="30" x2="280" y2="90" stroke="url(#g)" stroke-width="2" filter="url(#glow)"/>
+        <line x1="120" y1="90" x2="80" y2="150" stroke="#444"/>
+        <line x1="120" y1="90" x2="160" y2="150" stroke="#444"/>
+        <line x1="280" y1="90" x2="240" y2="150" stroke="url(#g)" stroke-width="1.5"/>
+        <line x1="280" y1="90" x2="320" y2="150" stroke="url(#g)" stroke-width="1.5"/>
+        <line x1="80" y1="150" x2="60" y2="210" stroke="#333"/>
+        <line x1="80" y1="150" x2="100" y2="210" stroke="#333"/>
+        <line x1="160" y1="150" x2="140" y2="210" stroke="#333"/>
+        <line x1="160" y1="150" x2="180" y2="210" stroke="#333"/>
+        <line x1="240" y1="150" x2="220" y2="220" stroke="url(#g)"/>
+        <line x1="240" y1="150" x2="260" y2="220" stroke="url(#g)"/>
+        <line x1="320" y1="150" x2="300" y2="220" stroke="url(#g)"/>
+        <line x1="320" y1="150" x2="340" y2="220" stroke="url(#g)"/>
+        <circle cx="200" cy="30" r="8" fill="url(#g)" filter="url(#glow)"/>
+        <circle cx="120" cy="90" r="5" fill="#666"/>
+        <circle cx="280" cy="90" r="6" fill="url(#g)"/>
+        <circle cx="80" cy="150" r="4" fill="#555"/>
+        <circle cx="160" cy="150" r="4" fill="#555"/>
+        <circle cx="240" cy="150" r="5" fill="#ff6b35"/>
+        <circle cx="320" cy="150" r="5" fill="#ff6b35"/>
+        <circle cx="60" cy="210" r="3" fill="#444"/><circle cx="100" cy="210" r="3" fill="#444"/>
+        <circle cx="140" cy="210" r="3" fill="#444"/><circle cx="180" cy="210" r="3" fill="#444"/>
+        <circle cx="220" cy="220" r="4" fill="#ff6b35"/><circle cx="260" cy="220" r="4" fill="#ff6b35"/>
+        <circle cx="300" cy="220" r="4" fill="#ff6b35"/><circle cx="340" cy="220" r="4" fill="#ff6b35"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 01 THREE FACTORS -->
+<section id="factors">
+  <div class="container">
+    <div class="section-num">01</div>
+    <h2 class="fade">Три фактора начислений</h2>
+    <p class="lead fade">Каждый бонус зависит от одного из трёх условий.</p>
+    <div class="cards-3">
+      <div class="card fade">
+        <div class="icon">🔑</div>
+        <h3>Лицензия</h3>
+        <p>Определяет процент с меньшей ветки</p>
+        <div class="tag">Binary Bonus · 5–12%</div>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted)">ПОВЫСИЛ ЛИЦЕНЗИЮ → ВЫШЕ ПРОЦЕНТ</p>
+      </div>
+      <div class="card highlight fade">
+        <div class="icon">🔒</div>
+        <h3>Достигнутый ранг</h3>
+        <p>Выполнен однажды — открытая глубина остаётся</p>
+        <div class="tag orange">Partner Bonus</div>
+        <div class="tag orange" style="margin-left:8px">YOVI Bonus</div>
+        <p style="margin-top:16px;font-size:13px;color:var(--orange)">СОХРАНЯЕТСЯ</p>
+      </div>
+      <div class="card fade">
+        <div class="icon">⏱</div>
+        <h3>Квалификация месяца</h3>
+        <p>Объём меньшей ветки за текущий месяц</p>
+        <div class="tag">Rank Bonus</div>
+        <div class="tag" style="margin-left:8px">Matching Bonus</div>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted)">КАЖДЫЙ МЕСЯЦ ЗАНОВО</p>
+      </div>
+    </div>
+    <div class="present-wrap fade">
+      <a href="https://t.me/TON456/3444" target="_blank" rel="noopener noreferrer" class="cta-btn yellow">▶ Смотреть презентацию</a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 TWO RANKS -->
+<section id="ranks">
+  <div class="container">
+    <div class="section-num">02</div>
+    <h2 class="fade">Два вида ранга</h2>
+    <p class="lead fade">Важно различать: от них зависят разные бонусы.</p>
+    <div class="ranks">
+      <div class="rank-card rank-forever fade">
+        <small style="color:var(--orange);letter-spacing:2px;font-size:12px">НАВСЕГДА</small>
+        <h3 style="font-size:26px;margin:8px 0 16px">Достигнутый ранг</h3>
+        <p style="color:var(--muted)">Выполнен однажды и сохраняется при действующей лицензии.</p>
+        <div style="display:flex;gap:6px;margin:28px 0;align-items:flex-end;height:80px">
+          <div style="width:40px;height:30%;background:#3a2a20;border-radius:6px"></div>
+          <div style="width:40px;height:50%;background:#5a3a28;border-radius:6px"></div>
+          <div style="width:48px;height:70%;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center">🔒</div>
+          <div style="width:40px;height:85%;background:#2a2a2a;border-radius:6px"></div>
+          <div style="width:40px;height:95%;background:#222;border-radius:6px"></div>
+          <div style="width:40px;height:100%;background:#1a1a1a;border-radius:6px"></div>
+        </div>
+        <p style="font-size:14px;color:var(--muted)">Пример: достигнут LEADER — эти уровни закреплены</p>
+        <p style="color:var(--orange);margin-top:8px">→ Partner Bonus и YOVI Bonus</p>
+      </div>
+      <div class="rank-card rank-month fade">
+        <small style="color:var(--muted);letter-spacing:2px;font-size:12px">КАЖДЫЙ МЕСЯЦ</small>
+        <h3 style="font-size:26px;margin:8px 0 16px">Подтверждённый ранг</h3>
+        <p style="color:var(--muted)">Выполняется по объёму меньшей ветки в текущем месяце.</p>
+        <div class="months">
+          <div class="month-box"><small>Месяц 1</small><strong>LEADER</strong></div>
+          <div class="month-box"><small>Месяц 2</small><strong>START</strong></div>
+          <div class="month-box"><small>Месяц 3</small><strong>PRO</strong></div>
+        </div>
+        <p style="font-size:14px;color:var(--muted)">Результат каждого месяца считается отдельно</p>
+        <p style="margin-top:8px">→ Rank Bonus и Matching Bonus</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="container">
+    <div class="section-num">⚡</div>
+    <h2 class="fade">Калькулятор <span>Binary Bonus</span></h2>
+    <p class="lead fade">Выберите сумму меньшей ветки и лицензию — увидите свой бонус.</p>
+    <div class="calculator fade">
+      <div class="calc-header">
+        <h3>💰 Рассчитайте доход</h3>
+        <a href="https://yovi.biz/ru/affiliate/RVHVWPLE" target="_blank" rel="noopener noreferrer" class="cta-btn small">Стать партнёром</a>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-input">
+          <label for="volumeSlider">Объём меньшей ветки</label>
+          <div class="slider-val" id="sliderVal" aria-live="polite">$1 000</div>
+          <div class="slider-wrap">
+            <input type="range" id="volumeSlider" min="100" max="50000" step="100" value="1000" aria-label="Объём меньшей ветки в долларах">
+          </div>
+          <label>Ваша лицензия</label>
+          <div class="license-options" role="group" aria-label="Выбор лицензии">
+            <button type="button" class="lic-opt" data-lic="50" data-pct="5" aria-pressed="false"><strong>$50</strong>5%</button>
+            <button type="button" class="lic-opt" data-lic="100" data-pct="7" aria-pressed="false"><strong>$100</strong>7%</button>
+            <button type="button" class="lic-opt active" data-lic="250" data-pct="10" aria-pressed="true"><strong>$250</strong>10%</button>
+            <button type="button" class="lic-opt" data-lic="500" data-pct="12" aria-pressed="false"><strong>$500</strong>12%</button>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="result-label">Ваш Binary Bonus</div>
+          <div class="result-val" id="bonusResult" aria-live="polite">$100</div>
+          <div class="result-info">
+            <div>Меньшая ветка: <span id="resVolume">$1 000</span></div>
+            <div>Процент лицензии: <span id="resPct">10%</span></div>
+            <div>Выплата: <span style="color:var(--orange)">USDT</span></div>
+            <div style="margin-top:12px;font-size:12px;color:var(--muted)">Лимит $50 000 в месяц · Остаток переносится в большую ветку</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 BINARY -->
+<section id="binary">
+  <div class="container">
+    <div class="section-num">03</div>
+    <h2 class="fade">Binary Bonus — <span>зависит от лицензии</span></h2>
+    <p class="lead fade">Начисляется с объёма меньшей ветки. Процент определяет купленная лицензия.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center" class="fade binary-layout">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Лицензия</th><th>Процент</th><th>Соотношение</th></tr></thead>
+          <tbody>
+          <tr><td>$50</td><td>5%</td><td><div style="height:6px;width:30%;background:#333;border-radius:3px"></div></td></tr>
+          <tr><td>$100</td><td>7%</td><td><div style="height:6px;width:50%;background:#444;border-radius:3px"></div></td></tr>
+          <tr><td>$250</td><td>10%</td><td><div style="height:6px;width:75%;background:#555;border-radius:3px"></div></td></tr>
+          <tr class="orange-row"><td>$500</td><td>12%</td><td><div style="height:6px;width:100%;background:var(--orange);border-radius:3px"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="tag">Лимит $50 000 в месяц</div>
+        <div class="tag" style="margin-left:8px">Выплата в USDT</div>
+        <p style="margin-top:24px;color:var(--muted)">Меньшая ветка → Binary Bonus в USDT<br>Остаток переносится в большую ветку</p>
+        <a href="https://yovi.biz/ru/affiliate/RVHVWPLE" target="_blank" rel="noopener noreferrer" class="cta-btn small" style="margin-top:24px">Начать зарабатывать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 EXAMPLE BINARY -->
+<section>
+  <div class="container">
+    <div class="section-num">04</div>
+    <h2 class="fade">Пример начисления <span>Binary Bonus</span></h2>
+    <p class="lead fade">Бонус считается с меньшей ветки, затем этот объём списывается с обеих веток.</p>
+    <div class="example-flow fade">
+      <div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px">ЭТОТ МЕСЯЦ</p>
+        <div class="box"><div style="font-size:13px;color:var(--muted)">Меньшая ветка</div><div class="val">$1 000</div></div>
+        <div class="box big" style="margin-top:12px"><div style="font-size:13px;color:var(--muted)">Большая ветка</div><div class="val orange">$3 000</div></div>
+      </div>
+      <div class="calc-table table-wrap">
+        <table>
+          <tbody>
+          <tr><th colspan="2">$1 000 × % лицензии</th></tr>
+          <tr><td>Лицензия $50 · 5%</td><td>$50</td></tr>
+          <tr><td>Лицензия $100 · 7%</td><td>$70</td></tr>
+          <tr><td>Лицензия $250 · 10%</td><td>$100</td></tr>
+          <tr class="orange-row"><td>Лицензия $500 · 12%</td><td>$120</td></tr>
+          <tr><td colspan="2" style="color:var(--muted);font-size:13px">Выплата в USDT</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px">СЛЕДУЮЩИЙ МЕСЯЦ</p>
+        <div class="box"><div style="font-size:13px;color:var(--muted)">Меньшая ветка −$1 000</div><div class="val">$0</div></div>
+        <div class="box big" style="margin-top:12px"><div style="font-size:13px;color:var(--muted)">Большая ветка −$1 000</div><div class="val orange">$2 000</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap" class="fade">
+      <div class="tag">Списано $1 000 с каждой ветки</div>
+      <div class="tag orange">Остаток $2 000 переносится в большой ветке</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 RANK BONUS -->
+<section>
+  <div class="container">
+    <div class="section-num">05</div>
+    <h2 class="fade">Rank Bonus — <span>квалификация месяца</span></h2>
+    <p class="lead fade">Ежемесячная премия за выполнение новой или подтверждение текущей квалификации.</p>
+    <div class="rank-grid fade">
+      <div class="rank-item"><div class="name">START</div><div class="sum">$80</div></div>
+      <div class="rank-item"><div class="name">BUILDER</div><div class="sum">$250</div></div>
+      <div class="rank-item"><div class="name">LEADER</div><div class="sum">$800</div></div>
+      <div class="rank-item"><div class="name">PRO</div><div class="sum">$1 500</div></div>
+      <div class="rank-item"><div class="name">MASTER</div><div class="sum">$4 000</div></div>
+      <div class="rank-item elite"><div class="name">ELITE</div><div class="sum" style="color:var(--orange)">$9 000</div></div>
+    </div>
+    <div class="timeline fade">
+      <div class="tl-item ok">✓ Месяц 1
+<strong style="font-size:28px;color:var(--orange)">+$800</strong>
+<small style="color:var(--muted)">LEADER подтверждён</small></div>
+      <div class="tl-item warn">⚠ Месяц 2
+<strong style="font-size:28px">$0</strong>
+<small style="color:var(--muted)">Не подтверждён, статус LEADER сохранён</small></div>
+      <div class="tl-item ok">✓ Месяц 3
+<strong style="font-size:28px;color:var(--orange)">+$1 500</strong>
+<small style="color:var(--muted)">Выполнен новый ранг PRO</small></div>
+    </div>
+    <p class="note fade">ПОДТВЕРДИЛ → ПОЛУЧИЛ · НЕ ПОДТВЕРДИЛ → ПРЕМИИ НЕТ, СТАТУС ОСТАЁТСЯ · USDT</p>
+    <div class="present-wrap fade">
+      <a href="https://t.me/TON456/3444" target="_blank" rel="noopener noreferrer" class="cta-btn yellow">▶ Смотреть презентацию</a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 MATCHING -->
+<section>
+  <div class="container">
+    <div class="section-num">06</div>
+    <h2 class="fade">Matching Bonus — <span>объём месяца</span></h2>
+    <p class="lead fade">Доход от Binary Bonus команды. Глубина открывается квалификацией месяца — и каждый месяц заново.</p>
+    <div class="match-grid fade">
+      <div class="match-col">
+        <div style="display:flex;justify-content:space-between;margin-bottom:16px"><span>Месяц 1</span><strong>BUILDER</strong></div>
+        <div class="level-row active"><span>1 уровень</span><span>8%</span></div>
+        <div class="level-row active"><span>2 уровень</span><span>5%</span></div>
+        <div class="level-row"><span>3 уровень</span><span>—</span></div>
+        <div class="level-row"><span>4 уровень</span><span>—</span></div>
+        <div class="level-row"><span>5 уровень</span><span>—</span></div>
+        <div class="level-row"><span>6 уровень</span><span>—</span></div>
+      </div>
+      <div class="match-col hl">
+        <div style="display:flex;justify-content:space-between;margin-bottom:16px"><span>Месяц 2</span><strong style="color:var(--orange)">LEADER</strong></div>
+        <div class="level-row active"><span>1 уровень</span><span>8%</span></div>
+        <div class="level-row active"><span>2 уровень</span><span>5%</span></div>
+        <div class="level-row active"><span>3 уровень</span><span>3%</span></div>
+        <div class="level-row"><span>4 уровень</span><span>—</span></div>
+        <div class="level-row"><span>5 уровень</span><span>—</span></div>
+        <div class="level-row"><span>6 уровень</span><span>—</span></div>
+      </div>
+      <div class="match-col">
+        <div style="display:flex;justify-content:space-between;margin-bottom:16px"><span>Месяц 3</span><strong>START</strong></div>
+        <div class="level-row active"><span>1 уровень</span><span>5%</span></div>
+        <div class="level-row"><span>2 уровень</span><span>—</span></div>
+        <div class="level-row"><span>3 уровень</span><span>—</span></div>
+        <div class="level-row"><span>4 уровень</span><span>—</span></div>
+        <div class="level-row"><span>5 уровень</span><span>—</span></div>
+        <div class="level-row"><span>6 уровень</span><span>—</span></div>
+      </div>
+    </div>
+    <p class="note fade">ГЛУБИНА: START 1 · BUILDER 2 · LEADER 3 · PRO 4 · MASTER 5 · ELITE 6 · БЕЗ ЛИМИТА · USDT</p>
+  </div>
+</section>
+
+<!-- 07 PARTNER -->
+<section>
+  <div class="container">
+    <div class="section-num">07</div>
+    <h2 class="fade">Partner Bonus — <span>ранг сохраняется</span></h2>
+    <p class="lead fade">Доход с покупок лицензий в вашей партнёрской структуре.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px" class="fade partner-layout">
+      <div>
+        <p>🔒 Глубина — по однажды достигнутому рангу</p>
+        <p style="margin:12px 0">✓ Снижение месячного объёма не закрывает уровни</p>
+        <p>⚡ Начисляется сразу после покупки лицензии</p>
+        <div class="tag orange" style="margin-top:24px">Начисление в YOVI TOKEN</div>
+      </div>
+      <div class="levels">
+        <div class="lvl on"><span>1</span><span class="pct">10%</span><span>лицензия от $100</span></div>
+        <div class="lvl on"><span>2</span><span class="pct">10%</span><span>START</span></div>
+        <div class="lvl on"><span>3</span><span class="pct">10%</span><span>BUILDER</span></div>
+        <div class="lvl on"><span>4</span><span class="pct">10%</span><span>LEADER</span></div>
+        <div class="lvl"><span>5</span><span class="pct">10%</span><span>PRO</span></div>
+        <div class="lvl"><span>6</span><span class="pct">20%</span><span>MASTER</span></div>
+        <div class="lvl"><span>7</span><span class="pct">20%</span><span>ELITE</span></div>
+      </div>
+    </div>
+    <p class="note fade">Пример: достигнут LEADER → открыты 4 уровня при действующей лицензии</p>
+  </div>
+</section>
+
+<!-- 08 YOVI BONUS -->
+<section>
+  <div class="container">
+    <div class="section-num">08</div>
+    <h2 class="fade">YOVI Bonus — <span>ранг сохраняется</span></h2>
+    <p class="lead fade">Доход с глубины большой ветки. Открытая глубина сохраняется при действующей лицензии.</p>
+    <div class="table-wrap fade">
+      <table>
+        <thead><tr><th>Ранг</th><th>Глубина</th><th>Ставка</th></tr></thead>
+        <tbody>
+        <tr><td>Лицензия от $100</td><td>4 уровня</td><td>1%</td></tr>
+        <tr><td>START</td><td>5 уровней</td><td>1%</td></tr>
+        <tr><td>BUILDER</td><td>6 уровней</td><td>1%</td></tr>
+        <tr><td>LEADER</td><td>7 уровней</td><td>1%</td></tr>
+        <tr><td>PRO</td><td>8 уровней</td><td>1,5%</td></tr>
+        <tr><td>MASTER</td><td>9 уровней</td><td>1,5%</td></tr>
+        <tr class="orange-row"><td>ELITE</td><td>10 уровней</td><td>1–9: 1%; 10-й: 2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note fade">Начисление в YOVI TOKEN · Большая ветка</p>
+  </div>
+</section>
+
+<!-- 09 SUMMARY -->
+<section id="bonuses">
+  <div class="container">
+    <div class="section-num">09</div>
+    <h2 class="fade">Вся логика на одном слайде</h2>
+    <div class="summary table-wrap fade">
+      <table>
+        <thead><tr><th>БОНУС</th><th>ЗАВИСИТ ОТ</th><th>ПРАВИЛО</th><th>ВАЛЮТА</th></tr></thead>
+        <tbody>
+        <tr><td>Binary</td><td>Лицензии</td><td>5–12% с меньшей ветки</td><td>USDT</td></tr>
+        <tr><td>Rank</td><td>Квалификации месяца</td><td style="color:var(--orange)">Каждый месяц заново</td><td>USDT</td></tr>
+        <tr><td>Matching</td><td>Объёма месяца</td><td style="color:var(--orange)">Каждый месяц заново</td><td>USDT</td></tr>
+        <tr><td>Partner</td><td>Достигнутого ранга</td><td>Сохраняется</td><td style="color:var(--orange)">YOVI TOKEN</td></tr>
+        <tr><td>YOVI</td><td>Достигнутого ранга</td><td>Сохраняется</td><td style="color:var(--orange)">YOVI TOKEN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note fade">«Сохраняется» — при действующей лицензии. С дохода в USDT удерживается 10%.</p>
+    <div class="present-wrap fade">
+      <a href="https://t.me/TON456/3444" target="_blank" rel="noopener noreferrer" class="cta-btn yellow">▶ Смотреть презентацию</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 EXAMPLE ONE PARTNER -->
+<section>
+  <div class="container">
+    <div class="section-num">10</div>
+    <h2 class="fade">Пример: один партнёр, один месяц</h2>
+    <div class="partner-ex fade">
+      <div class="partner-card">
+        <div style="font-size:40px;margin-bottom:16px">👥</div>
+        <p style="color:var(--muted);font-size:13px">Лицензия</p>
+        <div style="font-size:32px;font-weight:600">$250</div>
+        <p style="color:var(--muted);font-size:13px;margin-top:16px">Достигнутый ранг</p>
+        <div style="font-size:28px;color:var(--orange);font-weight:600">LEADER</div>
+        <p style="color:var(--muted);font-size:13px;margin-top:16px">Подтверждён в этом месяце</p>
+        <div style="font-size:24px;font-weight:600">BUILDER</div>
+      </div>
+      <div class="bonus-list">
+        <div class="bonus-row"><div><strong>Binary</strong><br>
+<small style="color:var(--muted)">10% с меньшей ветки</small></div><span class="badge">лицензия</span></div>
+        <div class="bonus-row"><div><strong>Rank Bonus</strong><br>
+<small style="color:var(--muted)">$250 за BUILDER</small></div><span class="badge">этот месяц</span></div>
+        <div class="bonus-row"><div><strong>Matching</strong><br>
+<small style="color:var(--muted)">2 уровня: 8% и 5%</small></div><span class="badge">этот месяц</span></div>
+        <div class="bonus-row"><div><strong>Partner</strong><br>
+<small style="color:var(--muted)">4 уровня по LEADER</small></div><span class="badge save">сохранён</span></div>
+        <div class="bonus-row"><div><strong>YOVI Bonus</strong><br>
+<small style="color:var(--muted)">7 уровней по LEADER</small></div><span class="badge save">сохранён</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 DEPTH -->
+<section>
+  <div class="container">
+    <div class="section-num">11</div>
+    <h2 class="fade">Глубина — <span>там, где объём</span></h2>
+    <div class="depth-wrap fade">
+      <div class="depth-bars">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px">МЕСТ НА УРОВНЕ БИНАРА</p>
+        <div class="bar-row">1 <div class="bar" style="width:8px"></div> 2</div>
+        <div class="bar-row">2 <div class="bar" style="width:16px"></div> 4</div>
+        <div class="bar-row">3 <div class="bar" style="width:24px"></div> 8</div>
+        <div class="bar-row">4 <div class="bar" style="width:32px"></div> 16</div>
+        <div class="bar-row">5 <div class="bar" style="width:48px"></div> 32</div>
+        <div class="bar-row">6 <div class="bar" style="width:64px"></div> 64</div>
+        <div class="bar-row">7 <div class="bar" style="width:80px"></div> 128</div>
+        <div class="bar-row">8 <div class="bar" style="width:100px"></div> 256</div>
+        <div class="bar-row">9 <div class="bar" style="width:130px"></div> 512</div>
+        <div class="bar-row">10 <div class="bar" style="width:160px"></div> 1024</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:16px">Каждый уровень вдвое шире предыдущего.</p>
+      </div>
+      <div>
+        <p style="font-size:20px;margin-bottom:24px">Каждый человек в вашей команде сам заинтересован расти в квалификации.</p>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div> Партнёр хочет свой Rank Bonus и Matching</div>
+          <div class="step"><div class="step-num">2</div> Строит свои ветки и подтверждает квалификацию</div>
+          <div class="step"><div class="step-num">3</div> Объём копится в вашей глубине — каждый месяц больше</div>
+          <div class="step" style="border-color:var(--orange)"><div class="step-num">4</div> <strong>Растут ваши бонусы с глубины</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 WHAT DEPTH GIVES -->
+<section>
+  <div class="container">
+    <div class="section-num">12</div>
+    <h2 class="fade">Что глубина <span>даёт вам</span></h2>
+    <p class="lead fade">Четыре причины развивать команду в глубину.</p>
+    <div class="gives fade">
+      <div class="give-card hl">
+        <h3>Matching</h3>
+        <div class="big">6 уровней</div>
+        <p>Растут партнёры в глубине — растёт их Binary, а с ним ваш Matching. Без лимита.</p>
+      </div>
+      <div class="give-card">
+        <h3>Partner Bonus</h3>
+        <div class="big">20%</div>
+        <p>На уровнях 6 и 7 — вдвое больше, чем на уровнях 1–5.</p>
+      </div>
+      <div class="give-card">
+        <h3>YOVI Bonus</h3>
+        <div class="big">10 уровней</div>
+        <p>Доход с большой ветки, на 10-м уровне — 2%. Работает даже объём, не попавший в Binary.</p>
+      </div>
+      <div class="give-card">
+        <h3>Объём → ранг</h3>
+        <div class="big">↑ ранг</div>
+        <p>Покупки в глубине идут в объём ваших веток. Растёт ранг — открывается ещё больше глубины.</p>
+      </div>
+    </div>
+    <p class="cta-text fade">ПОМОГАЯ ПАРТНЁРАМ В ГЛУБИНЕ РАСТИ — <strong>ВЫ РАСТЁТЕ САМИ</strong></p>
+    <div class="present-wrap fade">
+      <a href="https://t.me/TON456/3444" target="_blank" rel="noopener noreferrer" class="cta-btn yellow">▶ Смотреть презентацию</a>
+    </div>
+  </div>
+</section>
+
+<!-- THREE RULES -->
+<section style="padding-bottom:40px">
+  <div class="container" style="text-align:center">
+    <div class="logo" style="font-size:32px;letter-spacing:6px">Y<span>O</span>VI PARTNER</div>
+    <h2 style="margin:40px 0 20px" class="fade">Три правила начислений</h2>
+    <div class="rules fade">
+      <div class="rule">
+        <small>ЛИЦЕНЗИЯ</small>
+        <strong>задаёт процент Binary</strong>
+      </div>
+      <div class="rule hl">
+        <small>ДОСТИГНУТЫЙ РАНГ</small>
+        <strong>остаётся для Partner и YOVI</strong>
+      </div>
+      <div class="rule">
+        <small>КАЖДЫЙ МЕСЯЦ</small>
+        <strong>заново Rank и Matching</strong>
+      </div>
+    </div>
+    <p class="cta-text fade" style="margin-top:48px">Строй структуру. Подтверждай квалификацию. Расти в ранге.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="final">
+  <div class="container fade">
+    <h2>Готовы начать зарабатывать?</h2>
+    <p>Присоединяйтесь к YOVI Partner и стройте свой доход уже сегодня</p>
+    <a href="https://yovi.biz/ru/affiliate/RVHVWPLE" target="_blank" rel="noopener noreferrer" class="cta-btn" style="font-size:18px;padding:20px 40px">🚀 Стать партнёром YOVI</a>
+  </div>
+</section>
+
+<footer>YOVI PARTNER</footer>
+
+<!-- FLOATING CTA -->
+<a href="https://yovi.biz/ru/affiliate/RVHVWPLE" target="_blank" rel="noopener noreferrer" class="floating-cta" id="floatingCta">🚀 Стать партнёром</a>
+
+<script>
+// Fade-in animation
+const fadeEls = document.querySelectorAll('.fade');
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => obs.observe(el));
+} else {
+  fadeEls.forEach(el => el.classList.add('in'));
+}
+
+// Calculator
+const slider = document.getElementById('volumeSlider');
+const sliderVal = document.getElementById('sliderVal');
+const bonusResult = document.getElementById('bonusResult');
+const resVolume = document.getElementById('resVolume');
+const resPct = document.getElementById('resPct');
+const licOpts = document.querySelectorAll('.lic-opt');
+let currentPct = 10;
+
+function formatNum(n) {
+  return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+function selectLicense(opt) {
+  licOpts.forEach(o => { o.classList.remove('active'); o.setAttribute('aria-pressed', 'false'); });
+  opt.classList.add('active');
+  opt.setAttribute('aria-pressed', 'true');
+  currentPct = parseInt(opt.dataset.pct, 10);
+  updateCalc();
+}
+
+function updateCalc() {
+  const vol = parseInt(slider.value, 10);
+  const bonus = Math.min(vol * currentPct / 100, 50000);
+  const fill = ((vol - slider.min) / (slider.max - slider.min)) * 100;
+  slider.style.background = 'linear-gradient(90deg, #ff6b35 0%, #ff8c42 ' + fill + '%, #2a2a2a ' + fill + '%, #2a2a2a 100%)';
+  sliderVal.textContent = formatNum(vol);
+  bonusResult.textContent = formatNum(bonus);
+  resVolume.textContent = formatNum(vol);
+  resPct.textContent = currentPct + '%';
+}
+
+slider.addEventListener('input', updateCalc);
+licOpts.forEach(opt => {
+  opt.addEventListener('click', () => selectLicense(opt));
+  opt.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const list = Array.from(licOpts);
+      const i = list.indexOf(opt);
+      const next = list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length];
+      next.focus();
+      selectLicense(next);
+    }
+  });
+});
+updateCalc();
+
+// Active nav link + hide floating CTA near final button
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+const floatingCta = document.getElementById('floatingCta');
+const finalSection = document.getElementById('final');
+if ('IntersectionObserver' in window) {
+  const sectionObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
+
+  const finalObs = new IntersectionObserver(entries => {
+    floatingCta.classList.toggle('hidden', entries[0].isIntersecting);
+  }, { threshold: 0.25 });
+  finalObs.observe(finalSection);
+}
+
+// === ВНЕШНИЕ ССЫЛКИ: корректная работа на реальном хостинге и в превью ===
+const PARTNER_URL = 'https://yovi.biz/ru/affiliate/RVHVWPLE';
+const inIframe = (() => {
+  try { return window.self !== window.top; } catch (err) { return true; }
+})();
+
+function openExternal(url, e) {
+  // На реальном задеплоенном сайте даём браузеру нативно открыть target="_blank"
+  if (!inIframe) return;
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  let win = null;
+  try {
+    win = window.open(url, '_blank');
+    if (win) { try { win.opener = null; } catch (_) {} }
+  } catch (err) { win = null; }
+  if (!win) {
+    try { window.top.location.href = url; } catch (_) { window.location.href = url; }
+  }
+}
+
+document.querySelectorAll('a[href*="yovi.biz"]').forEach(a => {
+  a.href = PARTNER_URL;
+  a.setAttribute('target', '_blank');
+  a.setAttribute('rel', 'noopener noreferrer');
+});
+
+document.querySelectorAll('a[target="_blank"]').forEach(a => {
+  a.style.cursor = 'pointer';
+  a.style.pointerEvents = 'auto';
+  if (!a.classList.contains('floating-cta')) {
+    a.style.position = 'relative';
+    a.style.zIndex = '10';
+  }
+  a.addEventListener('click', (e) => openExternal(a.href, e));
+});
+
+// === ANTARCTIC WALLET: круглая картинка + кнопка в каждом разделе ===
+const WALLET_URL = 'https://t.me/antarctic_wallet_bot/app?startapp=ref_e017c0fd8b';
+const WALLET_IMGS = ['antarctic.png', 'antarctic.jpg', 'antarctic.jpeg', 'antarctic.webp'];
+const WALLET_LABELS = ['Пополнить баланс', 'Оплатить'];
+
+// Единый SVG-спрайт (без дублирования ID в DOM), если картинка ещё не загружена рядом с index.html
+const spriteWrap = document.createElement('div');
+spriteWrap.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+spriteWrap.setAttribute('aria-hidden', 'true');
+spriteWrap.innerHTML = `
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="aw-bg" cx="55%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="45%" stop-color="#0c2d57"/>
+      <stop offset="100%" stop-color="#030914"/>
+    </radialGradient>
+    <linearGradient id="aw-card-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#333842"/>
+      <stop offset="55%" stop-color="#14161b"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="aw-card-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="aw-ice-txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+  </defs>
+  <symbol id="antarctic-badge" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="100" fill="url(#aw-bg)"/>
+    <!-- Глобус и линии сети -->
+    <circle cx="128" cy="74" r="56" fill="#38bdf8" opacity=".14"/>
+    <ellipse cx="128" cy="74" rx="54" ry="22" fill="none" stroke="#7dd3fc" stroke-width=".7" opacity=".35" transform="rotate(-18 128 74)"/>
+    <ellipse cx="128" cy="74" rx="26" ry="54" fill="none" stroke="#7dd3fc" stroke-width=".7" opacity=".3" transform="rotate(-18 128 74)"/>
+    <!-- Айсберги слева -->
+    <polygon points="8,128 28,84 46,128" fill="#bae6fd" opacity=".45"/>
+    <polygon points="24,132 42,96 58,132" fill="#e0f2fe" opacity=".6"/>
+    <!-- Иконки сервисов справа -->
+    <g transform="rotate(-8 164 98)">
+      <rect x="147" y="72" width="18" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width=".7"/>
+      <circle cx="156" cy="81" r="5" fill="none" stroke="#e2e8f0" stroke-width="1.3"/>
+      <rect x="169" y="69" width="18" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width=".7"/>
+      <text x="178" y="82" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="900" fill="#ef4444">N</text>
+      <rect x="150" y="94" width="18" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width=".7"/>
+      <text x="159" y="107" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#fb923c">a</text>
+      <rect x="172" y="91" width="18" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width=".7"/>
+      <circle cx="181" cy="100" r="5.5" fill="#22c55e"/>
+    </g>
+    <!-- Пингвин -->
+    <ellipse cx="90" cy="118" rx="48" ry="54" fill="#0b1324"/>
+    <ellipse cx="94" cy="122" rx="34" ry="43" fill="#f1f5f9"/>
+    <circle cx="84" cy="58" r="30" fill="#0b1324"/>
+    <ellipse cx="86" cy="66" rx="21" ry="17" fill="#f8fafc"/>
+    <!-- Очки -->
+    <g transform="rotate(8 86 52)">
+      <rect x="59" y="42" width="25" height="16" rx="4" fill="#091526" stroke="#cbd5e1" stroke-width="1.2"/>
+      <rect x="88" y="42" width="25" height="16" rx="4" fill="#091526" stroke="#cbd5e1" stroke-width="1.2"/>
+      <rect x="83" y="46" width="6" height="3" fill="#cbd5e1"/>
+      <polygon points="62,56 70,48 78,56" fill="#38bdf8" opacity=".35"/>
+      <polygon points="91,56 99,48 108,56" fill="#38bdf8" opacity=".35"/>
+    </g>
+    <!-- Клюв -->
+    <path d="M77 63 Q88 58 97 65 Q88 73 77 63 Z" fill="#f97316"/>
+    <!-- Две карты Antarctic Wallet -->
+    <g transform="rotate(-15 86 105)">
+      <rect x="42" y="78" width="64" height="40" rx="5" fill="url(#aw-card-light)" stroke="#94a3b8" stroke-width=".8"/>
+      <text x="60" y="90" font-family="Inter,sans-serif" font-size="4.8" font-weight="700" fill="#0f172a">ANTARCTIC</text>
+      <text x="60" y="96" font-family="Inter,sans-serif" font-size="4.4" font-weight="600" fill="#334155">WALLET</text>
+      <rect x="56" y="84" width="70" height="43" rx="5" fill="url(#aw-card-dark)" stroke="#64748b" stroke-width=".9"/>
+      <rect x="63" y="105" width="9" height="7" rx="1.5" fill="#cbd5e1"/>
+      <path d="M104 94 L112 86 L116 92 L120 88 L123 94 Z" fill="#e2e8f0"/>
+      <text x="63" y="96" font-family="Inter,sans-serif" font-size="5" font-weight="700" fill="#f8fafc" letter-spacing=".6">ANTARCTIC</text>
+      <text x="63" y="102" font-family="Inter,sans-serif" font-size="4.5" fill="#cbd5e1" letter-spacing=".8">WALLET</text>
+      <text x="105" y="121" font-family="Inter,sans-serif" font-size="4" fill="#94a3b8" letter-spacing=".8">PLATINUM</text>
+    </g>
+    <!-- Ласт поверх карты -->
+    <ellipse cx="64" cy="118" rx="14" ry="8" transform="rotate(-28 64 118)" fill="#0b1324"/>
+    <!-- Заголовок КАРТА АНТАРТИК ВАЛЕТ -->
+    <rect x="12" y="128" width="176" height="62" fill="#030914" opacity=".58"/>
+    <text x="100" y="141" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" fill="url(#aw-ice-txt)" letter-spacing="1.5">КАРТА</text>
+    <text x="100" y="162" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="900" fill="url(#aw-ice-txt)" letter-spacing=".5">АНТАРТИК</text>
+    <text x="100" y="175" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="#e0f2fe" letter-spacing="4">ВАЛЕТ</text>
+    <path d="M88 188 L98 179 L102 185 L106 181 L113 188 L105 185 L101 190 L97 184 Z" fill="#bae6fd"/>
+    <!-- Светящийся контур -->
+    <circle cx="100" cy="100" r="96" fill="none" stroke="#38bdf8" stroke-width="4" opacity=".32"/>
+    <circle cx="100" cy="100" r="96" fill="none" stroke="#e0f2fe" stroke-width="1.6"/>
+  </symbol>
+</svg>`;
+document.body.appendChild(spriteWrap);
+
+const walletSlotImages = [];
+
+function buildWallet(label) {
+  const w = document.createElement('div');
+  w.className = 'wallet';
+  w.innerHTML =
+    '<div class="wallet-img">' +
+      '<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#antarctic-badge"></use></svg>' +
+      '<img alt="Карта Антарктик Валет" loading="lazy">' +
+    '</div>' +
+    '<a href="' + WALLET_URL + '" target="_blank" rel="noopener noreferrer" class="wallet-btn">💳 ' + label + '</a>' +
+    '<div class="wallet-cap">ANTARCTIC WALLET · TELEGRAM</div>';
+  walletSlotImages.push(w.querySelector('img'));
+  const btn = w.querySelector('.wallet-btn');
+  btn.addEventListener('click', (e) => openExternal(WALLET_URL, e));
+  return w;
+}
+
+const numberedSections = Array.from(document.querySelectorAll('section')).filter(s => s.querySelector('.section-num'));
+numberedSections.forEach((sec, i) => {
+  const container = sec.querySelector('.container');
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'wallet-row';
+  const present = container.querySelector('.present-wrap');
+  if (present) row.appendChild(present);
+  row.appendChild(buildWallet(WALLET_LABELS[i % 2]));
+  container.appendChild(row);
+});
+
+// Проверяем наличие файла картинки один раз и подставляем сразу во все блоки
+(function resolveWalletImage(idx) {
+  if (idx >= WALLET_IMGS.length) {
+    walletSlotImages.forEach(img => img.remove());
+    return;
+  }
+  const probe = new Image();
+  const candidate = WALLET_IMGS[idx];
+  probe.onload = () => {
+    walletSlotImages.forEach(img => {
+      img.onload = () => { img.style.opacity = '1'; };
+      img.src = candidate;
+    });
+  };
+  probe.onerror = () => resolveWalletImage(idx + 1);
+  probe.src = candidate;
+})(0);
+
+</script>
+</body>
+</html>
